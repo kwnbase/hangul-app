@@ -413,16 +413,19 @@
 
             <!-- 購入ボタン（380円買い切り） -->
             <div id="purchase-action-area" class="space-y-3">
-                <button id="buy-premium-btn" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500/90 to-yellow-500/90 hover:from-amber-400 hover:to-yellow-400 text-zinc-950 font-semibold text-xs tracking-wider shadow-lg shadow-amber-500/10 active:scale-[0.98] transition-all flex items-center justify-between">
-                    <span>買い切りで全解放する</span>
+                <a id="buy-premium-btn" href="https://note.com/" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-amber-500/90 to-yellow-500/90 hover:from-amber-400 hover:to-yellow-400 text-zinc-950 font-semibold text-xs tracking-wider shadow-lg shadow-amber-500/10 active:scale-[0.98] transition-all flex items-center justify-between">
+                    <span>noteで全解放キーを購入する</span>
                     <span class="clock-font text-sm font-bold">¥380 <span class="text-[10px] font-normal">(税込)</span></span>
-                </button>
+                </a>
+                <p id="purchase-guide-text" class="text-[10px] text-zinc-400 text-center leading-relaxed">
+                    noteの記事（¥380）を購入すると、下の欄に入力する「合言葉」が表示されます。
+                </p>
 
                 <!-- ライセンスキー（合言葉）での解放フォーム -->
                 <div class="pt-2.5 border-t border-zinc-800/80">
                     <p class="text-[10px] text-zinc-500 mb-1.5">購入済みの方（ライセンスキーをお持ちの方）</p>
                     <div class="flex gap-1.5">
-                        <input id="license-key-input" type="text" placeholder="合言葉を入力 (例: HANGUL380)" class="flex-1 px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-amber-500/50">
+                        <input id="license-key-input" type="text" placeholder="合言葉を入力してください" class="flex-1 px-3 py-1.5 rounded-lg bg-zinc-950 border border-zinc-800 text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-amber-500/50">
                         <button id="activate-key-btn" class="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-xs text-zinc-200 border border-zinc-700/80 transition-colors">
                             解除
                         </button>
@@ -431,15 +434,12 @@
                 </div>
             </div>
 
-            <!-- すでに全解放済みのときの表示（販売テスト用の状態切替付き） -->
+            <!-- すでに全解放済みのときの表示 -->
             <div id="already-unlocked-area" class="hidden space-y-3 text-center py-2">
                 <div class="p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30">
                     <p class="text-xs font-medium text-emerald-300">✨ プレミアム全解放済みです</p>
                     <p class="text-[10px] text-zinc-400 mt-1">すべてのカテゴリー（600語）とルートをご利用いただけます。</p>
                 </div>
-                <button id="reset-free-demo-btn" class="text-[10px] text-zinc-500 hover:text-zinc-300 underline">
-                    [販売テスト用] 無料お試し版の状態に戻す
-                </button>
             </div>
         </div>
     </div>
@@ -879,6 +879,8 @@
         // 2. アプリケーション状態管理
         // ==========================================
         const STORAGE_KEY = 'hangul_screensaver_v3';
+        const NOTE_SALES_URL = ''; // note記事を公開したらここにURLを設定可能
+        const LICENSE_KEY_CODE = 'HANGLAPP600'; // 本番用ライセンスキー（hanglapp600）
         const MAX_MISTAKE_STOCK = 5;    // 復習ボックスの上限（5個）
         const NO_REPEAT_WINDOW = 10;    // 10回以内は同じ単語を絶対に出さない
         const POINTS_PER_CORRECT = 10;  // 1問正解ごとの獲得ポイント
@@ -1784,18 +1786,6 @@
             showBannerMessage('✨ プレミアム全解放（600語・全ルート）が有効になりました！', 3200);
         }
 
-        function resetFreeDemo() {
-            state.isPremium = false;
-            state.currentCategory = 'basic';
-            state.selectedRoute = 'fukuoka';
-            saveDailyData();
-            renderCategoryTabs();
-            updateJourneyVisual();
-            closePremiumModal();
-            nextWord();
-            showBannerMessage('無料お試し版の状態に戻しました', 2400);
-        }
-
         let backupMode = 'export';
         function showBackupBox(mode) {
             backupMode = mode;
@@ -1978,17 +1968,15 @@
             document.getElementById('premium-modal').addEventListener('click', (e) => {
                 if (e.target.id === 'premium-modal') closePremiumModal();
             });
-            document.getElementById('buy-premium-btn').addEventListener('click', unlockPremium);
             document.getElementById('activate-key-btn').addEventListener('click', () => {
-                const key = document.getElementById('license-key-input').value.trim().toUpperCase();
+                const key = document.getElementById('license-key-input').value.trim().toLowerCase();
                 const feedback = document.getElementById('license-feedback');
-                if (key === 'HANGUL380' || key === 'HANGUL480' || key === 'KOREA2026' || key === 'PREMIUM') {
+                if (key === 'hanglapp600') {
                     unlockPremium();
                 } else {
-                    feedback.textContent = '合言葉が一致しません（テスト用: HANGUL380）';
+                    feedback.textContent = '合言葉が一致しません。note購入後に表示されるキーを入力してください。';
                 }
             });
-            document.getElementById('reset-free-demo-btn').addEventListener('click', resetFreeDemo);
 
             document.getElementById('auto-mode-btn').addEventListener('click', toggleAutoMode);
 
