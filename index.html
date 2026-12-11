@@ -23,6 +23,11 @@
             color: #fafafa;
             user-select: none;
             -webkit-tap-highlight-color: transparent;
+            /* iPhoneのノッチ・ホームバー領域（セーフエリア）を避けて上下余白を自動確保 */
+            padding-top: max(1rem, env(safe-area-inset-top));
+            padding-bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 0.5rem);
+            padding-left: max(1rem, env(safe-area-inset-left));
+            padding-right: max(1rem, env(safe-area-inset-right));
         }
         .hangul-font {
             font-family: 'Noto Sans KR', sans-serif;
@@ -58,7 +63,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen w-full flex flex-col justify-between items-center p-4 sm:p-8 overflow-hidden relative selection:bg-zinc-800">
+<body class="h-[100dvh] w-full flex flex-col justify-between items-center sm:p-8 overflow-hidden relative selection:bg-zinc-800">
 
     <!-- ① 上部エリア：スクリーンセーバー時計 ＆ GET pt・レベルアップする丸・復習カウント -->
     <header class="w-full max-w-2xl flex flex-col items-center pt-1 sm:pt-3 z-10">
@@ -215,7 +220,7 @@
     </main>
 
     <!-- ③ 下部エリア：最小限のコントロール（学びのログ ＆ 自動切替） -->
-    <footer class="w-full max-w-2xl flex items-center justify-center gap-3 sm:gap-5 pb-1 sm:pb-2 z-10 text-xs text-zinc-500">
+    <footer class="w-full max-w-2xl flex items-center justify-center gap-3 sm:gap-5 pb-2 sm:pb-2 z-10 text-xs text-zinc-500 shrink-0">
         <!-- 学びのログボタン（右の自動切替と同じピル型デザイン） -->
         <button id="open-daily-btn" class="flex items-center gap-2 px-4 py-2 rounded-full border border-zinc-800/90 bg-zinc-900/70 hover:bg-zinc-800/80 text-zinc-300 text-xs sm:text-sm font-medium tracking-wider transition-all">
             <span>学びのログ</span>
